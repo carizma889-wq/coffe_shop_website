@@ -4,6 +4,7 @@ import OurStory from "./components/OurStory/OurStory";
 import Services from "./components/Services/Services";
 import Offer from "./components/Offer/Offer";
 import ReserveTable from "./components/ReserveTable/ReserveTable";
+import Recommended from "./components/Recommended/Recommended";
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
         <Services />
         <Offer />
         <ReserveTable />
+        <Recommended />
       </main>
     </>
   );
