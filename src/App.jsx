@@ -9,6 +9,7 @@ import PopularMenu from "./components/PopularMenu/PopularMenu";
 import Blog from "./components/Blog/Blog";
 import Reviews from "./components/Reviews/Reviews";
 import Subscribe from "./components/Subscribe/Subscribe";
+import Footer from "./components/Footer/Footer";
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
         <Reviews />
         <Subscribe />
       </main>
+      <Footer />
     </>
   );
 }
