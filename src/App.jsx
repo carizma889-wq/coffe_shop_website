@@ -3,6 +3,7 @@ import Hero from "./components/Hero/Hero";
 import OurStory from "./components/OurStory/OurStory";
 import Services from "./components/Services/Services";
 import Offer from "./components/Offer/Offer";
+import ReserveTable from "./components/ReserveTable/ReserveTable";
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
         <OurStory />
         <Services />
         <Offer />
+        <ReserveTable />
       </main>
     </>
   );
