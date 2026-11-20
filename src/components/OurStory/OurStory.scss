@@ -1,0 +1,178 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.story {
+  padding-top: 70px;
+
+  &__wrap {
+    position: relative;
+    max-width: $container;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  &__title {
+    position: absolute;
+    right: 80px;
+    top: -52px;
+    z-index: 3;
+    font-family: $font-script;
+    font-weight: 700;
+    font-size: 54px;
+    line-height: 2.1;
+    color: $cream;
+    text-transform: capitalize;
+    text-shadow: 0 3px 6px rgba(32, 19, 22, 0.6), 0 11px 11px rgba(32, 19, 22, 0.52),
+      0 25px 15px rgba(32, 19, 22, 0.31);
+  }
+
+  &__card {
+    position: relative;
+    height: 390px;
+    margin-top: 0;
+  }
+
+  &__border {
+    position: absolute;
+    inset: 0;
+    border-radius: $radius;
+    border-left: 2px solid $border;
+    border-top: 1px solid $border;
+  }
+
+  &__panel {
+    @include glass;
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 6px;
+    height: 378px;
+    border-radius: $radius;
+    background: rgba(173, 113, 74, 0.35);
+    overflow: hidden;
+  }
+
+  &__glow {
+    &--1 {
+      right: 0;
+      top: -230px;
+    }
+
+    &--2 {
+      right: -210px;
+      top: -190px;
+    }
+  }
+
+  &__text {
+    position: absolute;
+    left: 535px;
+    right: 48px;
+    top: 48px;
+
+    p {
+      display: -webkit-box;
+      -webkit-line-clamp: 6;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 18px;
+      line-height: 2.185;
+      color: $white;
+      text-transform: capitalize;
+    }
+  }
+
+  &__more {
+    display: block;
+    margin-top: 22px;
+    font-size: 20px;
+    text-align: right;
+    text-decoration: underline;
+    color: $white;
+    text-transform: capitalize;
+  }
+
+  &__img {
+    position: absolute;
+    left: -6px;
+    top: -52px;
+    z-index: 2;
+    width: 452px;
+    height: 454px;
+    object-fit: cover;
+    filter: drop-shadow(0 10px 21px rgba(32, 19, 22, 0.5));
+    pointer-events: none;
+  }
+
+  &__dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 34px;
+
+    img {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  @include down($bp-lg) {
+    &__text {
+      left: 42%;
+    }
+
+    &__img {
+      width: 38%;
+      height: auto;
+      min-width: 300px;
+    }
+  }
+
+  @include down($bp-md) {
+    padding-top: 90px;
+
+    &__title {
+      position: static;
+      text-align: center;
+      font-size: 44px;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    &__card {
+      height: auto;
+      padding: 150px 0 0;
+    }
+
+    &__border {
+      top: 150px;
+    }
+
+    &__panel {
+      position: relative;
+      inset: auto;
+      height: auto;
+      margin: 0 6px 6px;
+      padding: 130px 28px 32px;
+    }
+
+    &__text {
+      position: static;
+
+      p {
+        -webkit-line-clamp: 8;
+        font-size: 16px;
+        line-height: 1.9;
+      }
+    }
+
+    &__img {
+      left: 50%;
+      top: 0;
+      width: 290px;
+      min-width: 0;
+      height: auto;
+      transform: translateX(-50%);
+    }
+  }
+}
