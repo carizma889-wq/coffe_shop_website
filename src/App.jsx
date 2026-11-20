@@ -8,6 +8,7 @@ import Recommended from "./components/Recommended/Recommended";
 import PopularMenu from "./components/PopularMenu/PopularMenu";
 import Blog from "./components/Blog/Blog";
 import Reviews from "./components/Reviews/Reviews";
+import Subscribe from "./components/Subscribe/Subscribe";
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
         <PopularMenu />
         <Blog />
         <Reviews />
+        <Subscribe />
       </main>
     </>
   );

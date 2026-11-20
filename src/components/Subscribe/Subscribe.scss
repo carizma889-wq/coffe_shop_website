@@ -1,0 +1,66 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.subscribe {
+  @include glass;
+  position: relative;
+  min-height: 357px;
+  overflow: hidden;
+
+  &__glow {
+    &--1 {
+      left: 92px;
+      top: -168px;
+    }
+
+    &--2 {
+      left: -164px;
+      top: 84px;
+    }
+  }
+
+  &__form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 54px;
+    max-width: 584px;
+    margin-inline: auto;
+    padding: 76px 15px 50px;
+  }
+
+  &__text {
+    font-size: 21px;
+    text-align: center;
+    color: $cream;
+    text-transform: capitalize;
+  }
+
+  &__field {
+    @include field;
+    width: 100%;
+    max-width: 540px;
+  }
+
+  &__btn {
+    @include pill-button;
+  }
+
+  &__ok {
+    position: absolute;
+    bottom: 14px;
+    font-size: 16px;
+    color: $cream;
+  }
+
+  @include down($bp-sm) {
+    &__form {
+      gap: 32px;
+    }
+
+    &__text {
+      font-size: 18px;
+    }
+  }
+}
