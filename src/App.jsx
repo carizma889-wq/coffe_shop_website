@@ -7,6 +7,7 @@ import ReserveTable from "./components/ReserveTable/ReserveTable";
 import Recommended from "./components/Recommended/Recommended";
 import PopularMenu from "./components/PopularMenu/PopularMenu";
 import Blog from "./components/Blog/Blog";
+import Reviews from "./components/Reviews/Reviews";
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
         <Recommended />
         <PopularMenu />
         <Blog />
+        <Reviews />
       </main>
     </>
   );
