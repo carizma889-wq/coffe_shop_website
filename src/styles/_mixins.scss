@@ -1,0 +1,129 @@
+@use "variables" as *;
+
+@mixin up($bp) {
+  @media (min-width: $bp + 1px) {
+    @content;
+  }
+}
+
+@mixin down($bp) {
+  @media (max-width: $bp) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: $container + 40px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+// Gradient script title used by every section heading
+@mixin script-title($size: 64px) {
+  font-family: $font-script;
+  font-weight: 700;
+  font-size: $size;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: capitalize;
+  background-image: linear-gradient(
+    251deg,
+    #f8e4be 14.6%,
+    #fff3e0 40.3%,
+    #fff8e8 62%,
+    #dfc39d 93.8%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(7px 6px 14px rgba(0, 0, 0, 0.6));
+
+  @include down($bp-sm) {
+    font-size: calc(#{$size} * 0.72);
+  }
+}
+
+// Soft glass panel
+@mixin glass {
+  background: $card;
+  backdrop-filter: blur(2px);
+}
+
+// Primary pill button
+@mixin pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 36px;
+  font-family: $font-body;
+  font-size: 24px;
+  text-transform: capitalize;
+  color: $cream;
+  background: $btn-bg;
+  border: 2px solid $accent;
+  border-radius: 49px;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+
+  &:hover {
+    background: rgba(247, 225, 188, 0.45);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  @include down($bp-xs) {
+    font-size: 20px;
+    padding: 10px 28px;
+  }
+}
+
+// White input used by the reserve + subscribe forms
+@mixin field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  padding: 14px 24px 14px 12px;
+  background: $white;
+  border: 1px solid $input-border;
+  border-radius: 12px;
+
+  img {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  input,
+  select {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: $font-body;
+    font-size: 21px;
+    color: #4a3a35;
+
+    &::placeholder {
+      color: $placeholder;
+    }
+  }
+
+  &:focus-within {
+    border-color: $accent;
+    box-shadow: 0 0 0 3px rgba(224, 168, 114, 0.35);
+  }
+
+  @include down($bp-xs) {
+    input,
+    select {
+      font-size: 17px;
+    }
+  }
+}

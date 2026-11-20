@@ -1,0 +1,29 @@
+// Colors (taken from the Figma file)
+$bg: #201316;
+$cream: #f8e4be;
+$cream-light: #fff8e8;
+$cream-lighter: #fff3e0;
+$card: rgba(173, 113, 74, 0.35);
+$brown: #54372b;
+$brown-footer: #533529;
+$brown-blog: #997d6c;
+$border: #a8715c;
+$accent: #e0a872;
+$btn-bg: rgba(247, 225, 188, 0.3);
+$input-border: #d6d6d6;
+$placeholder: #9d8781;
+$white: #fff;
+
+// Fonts ("Leiko" is the Figma font; Lora is the free fallback)
+$font-body: "Leiko", "Lora", Georgia, serif;
+$font-script: "Dancing Script", cursive;
+
+// Layout
+$container: 1187px;
+$radius: 35px;
+
+// Breakpoints
+$bp-lg: 1200px;
+$bp-md: 992px;
+$bp-sm: 768px;
+$bp-xs: 576px;

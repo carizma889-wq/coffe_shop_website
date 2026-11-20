@@ -1,0 +1,59 @@
+@use "variables" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: $bg;
+  color: $cream-light;
+  font-family: $font-body;
+  line-height: 1.4;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.section {
+  position: relative;
+  padding-block: 40px;
+}
+
+// Decorative glow circles reused by several sections
+.glow {
+  position: absolute;
+  width: 413px;
+  height: 413px;
+  pointer-events: none;
+  max-width: none;
+}
