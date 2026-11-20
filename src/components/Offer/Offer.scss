@@ -1,0 +1,162 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.offer {
+  padding-block: 20px 60px;
+
+  &__wrap {
+    position: relative;
+    max-width: $container;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  &__title {
+    position: absolute;
+    left: 87px;
+    top: -42px;
+    z-index: 3;
+    font-family: $font-script;
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 1.68;
+    color: $cream;
+    text-transform: capitalize;
+    text-shadow: 0 3px 6px rgba(32, 19, 22, 0.6), 0 11px 11px rgba(32, 19, 22, 0.52),
+      0 25px 15px rgba(32, 19, 22, 0.31);
+  }
+
+  &__card {
+    position: relative;
+    height: 390px;
+  }
+
+  &__border {
+    position: absolute;
+    inset: 0;
+    border-radius: $radius;
+    border-right: 2px solid $border;
+    border-top: 1px solid $border;
+  }
+
+  &__panel {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 6px;
+    height: 378px;
+    border-radius: $radius;
+    background: rgba(173, 134, 74, 0.35);
+    backdrop-filter: blur(2px);
+    overflow: hidden;
+  }
+
+  &__glow {
+    &--1 {
+      left: -69px;
+      top: -228px;
+    }
+
+    &--2 {
+      left: 138px;
+      top: -186px;
+    }
+  }
+
+  &__body {
+    position: absolute;
+    left: 61px;
+    top: 35px;
+    width: min(619px, calc(100% - 420px));
+  }
+
+  &__discount {
+    font-size: 32px;
+    line-height: 2.185;
+    color: $cream;
+    text-transform: capitalize;
+
+    strong {
+      font-weight: 400;
+      font-size: 48px;
+    }
+  }
+
+  &__text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-top: 0;
+    font-size: 18px;
+    line-height: 2.185;
+    color: $white;
+    text-transform: capitalize;
+  }
+
+  &__btn {
+    @include pill-button;
+    margin-top: 32px;
+  }
+
+  &__img {
+    position: absolute;
+    right: 42px;
+    top: 23px;
+    width: 362px;
+    height: 332px;
+    object-fit: cover;
+    box-shadow: 19px 0 24px rgba(0, 0, 0, 0.25);
+  }
+
+  @include down($bp-md) {
+    &__title {
+      position: static;
+      text-align: center;
+      font-size: 44px;
+      line-height: 1.4;
+    }
+
+    &__card {
+      height: auto;
+    }
+
+    &__panel {
+      position: relative;
+      inset: auto;
+      height: auto;
+      margin: 6px;
+      padding: 28px 28px 32px;
+    }
+
+    &__body {
+      position: static;
+      width: auto;
+      text-align: center;
+    }
+
+    &__discount {
+      font-size: 26px;
+
+      strong {
+        font-size: 40px;
+      }
+    }
+
+    &__text {
+      -webkit-line-clamp: 5;
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    &__img {
+      position: relative;
+      right: auto;
+      top: auto;
+      display: block;
+      width: min(362px, 100%);
+      height: auto;
+      margin: 28px auto 0;
+    }
+  }
+}
