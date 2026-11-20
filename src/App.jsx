@@ -1,6 +1,7 @@
 import Navigation from "./components/Navigation/Navigation";
 import Hero from "./components/Hero/Hero";
 import OurStory from "./components/OurStory/OurStory";
+import Services from "./components/Services/Services";
 
 export default function App() {
   return (
@@ -9,6 +10,7 @@ export default function App() {
       <main>
         <Hero />
         <OurStory />
+        <Services />
       </main>
     </>
   );

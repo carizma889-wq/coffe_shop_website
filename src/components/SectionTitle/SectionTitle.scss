@@ -1,0 +1,5 @@
+@use "../../styles/mixins" as *;
+
+.section-title {
+  @include script-title(64px);
+}
