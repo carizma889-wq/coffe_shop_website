@@ -29,6 +29,7 @@ export default function Hero() {
 
       <div className="hero__card">
         <img src={hero.cup} alt="" onError={hideBroken} />
+        
       </div>
     </section>
   );

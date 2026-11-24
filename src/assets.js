@@ -25,11 +25,10 @@ export const hero = {
   title: "elza coffee",
   text: "Today's good mood is sponsored by coffee search for your coffee now",
   primaryButton: "shop now",
-  // TODO: confirm this label against the "Button 2" frame in Figma (node 12:393)
   secondaryButton: "explore",
   glow1: img("glow-hero-1.svg"),
   glow2: img("glow-hero-2.svg"),
-  art: img("hero-art.png"), // export manually from Figma node 12:42
+  art: img("hero-art.png"),
   cup: img("cup.png"),
 };
 
@@ -221,13 +220,24 @@ export const footer = {
     { title: "customer recourses", links: ["menu", "locations", "support"] },
     {
       title: "services",
-      links: ["payment options", "refunds & exchanges", "limitation of liability"],
+      links: [
+        "payment options",
+        "refunds & exchanges",
+        "limitation of liability",
+      ],
     },
   ],
   contact: [
     { icon: img("icon-location.svg"), text: "12 jhon Avenue #35 - new York" },
-    { icon: img("icon-mail.svg"), text: "elizacoffee@coffee.com", href: "mailto:elizacoffee@coffee.com" },
+    {
+      icon: img("icon-mail.svg"),
+      text: "elizacoffee@coffee.com",
+      href: "mailto:elizacoffee@coffee.com",
+    },
     { icon: img("icon-phone-android.svg"), text: "+1-222-34-ELIZA" },
   ],
-  copyright: ["Created By Elinaui9", "Copyright 2023 Eliza Coffee . All rights reserved."],
+  copyright: [
+    "Created By Elinaui9",
+    "Copyright 2023 Eliza Coffee . All rights reserved.",
+  ],
 };

@@ -3,7 +3,6 @@
 
 .footer {
   position: relative;
-  max-width: 1440px;
   margin-inline: auto;
   color: $cream-lighter;
   text-transform: capitalize;
@@ -44,6 +43,8 @@
     background: $brown-footer;
     backdrop-filter: blur(2px);
     overflow: visible;
+    display: flex;
+    justify-content: space-between;
   }
 
   &__bg {
@@ -70,8 +71,8 @@
   &__cols {
     position: relative;
     display: flex;
-    gap: 41px;
-    padding: 103px 0 0 362px;
+    gap: 200px;
+    padding: 103px 0 0 440px;
   }
 
   &__col {

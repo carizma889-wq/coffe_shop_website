@@ -51,7 +51,9 @@
     line-height: 1.4;
     color: $cream;
     text-transform: capitalize;
-    text-shadow: 0 6px 12px rgba(32, 19, 22, 0.6), 0 25px 25px rgba(32, 19, 22, 0.35);
+    text-shadow:
+      0 6px 12px rgba(32, 19, 22, 0.6),
+      0 25px 25px rgba(32, 19, 22, 0.35);
   }
 
   &__text {
@@ -114,7 +116,6 @@
       left: 56px;
     }
   }
-
   @include down($bp-md) {
     min-height: 0;
     display: flex;
@@ -124,8 +125,12 @@
     &__art {
       position: relative;
       order: 2;
+      display: block;
       width: 100%;
-      height: 320px;
+      height: auto;
+      max-width: 100%;
+      max-height: none;
+      object-fit: contain;
       margin-top: 24px;
     }
 
