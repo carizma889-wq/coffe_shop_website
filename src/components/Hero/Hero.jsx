@@ -1,3 +1,4 @@
+
 import { hero } from "../../assets";
 import "./Hero.scss";
 

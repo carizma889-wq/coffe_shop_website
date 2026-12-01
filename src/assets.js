@@ -3,8 +3,8 @@
 //  Images live in /public/img and are referenced as "/img/...".
 // ============================================================
 
-const img = (name) => `/img/${name}`;
-
+const img = (name) =>
+  name.startsWith("http") ? name : `${import.meta.env.BASE_URL}img/${name}`;
 // ---------- Navigation ----------
 export const nav = {
   logo: img("logo.png"),
@@ -59,17 +59,6 @@ export const services = {
   ],
 };
 
-// ---------- Offer ----------
-export const offer = {
-  title: "offer",
-  prefix: "up to",
-  discount: "50%",
-  suffix: "off",
-  text: "At our cafe, we take pride in providing our customers with the best coffee around. Our carefully-selected coffees come from some of the most renowned coffee growing regions in the world, ensuring that each cup is unrivaled in flavor and freshness.",
-  button: "shop now",
-  image: img("offer-bags.png"),
-};
-
 // ---------- Reserve a table ----------
 export const reserve = {
   title: "Reserve a Table",
@@ -103,11 +92,6 @@ export const recommended = {
   divider: img("divider.svg"),
   cartIcon: img("icon-cart-thin.svg"),
   infoIcon: img("icon-info.svg"),
-  products: [
-    { name: "arabica", roast: "dark roast", image: img("product-1.png") },
-    { name: "house blend", roast: "dark roast", image: img("product-2.png") },
-    { name: "Robusta", roast: "dark roast", image: img("product-3.png") },
-  ],
 };
 
 // ---------- Popular menu ----------
@@ -119,18 +103,6 @@ export const popularMenu = {
   line: img("menu-line.svg"),
   linkIcon: img("icon-arrow-box.svg"),
   link: "our menu",
-  left: [
-    { name: "chocolate", price: "$40.00", pull: 62 },
-    { name: "double es", price: "$25.00", pull: 0 },
-    { name: "caramel", price: "$45.00", pull: 42 },
-    { name: "doppio", price: "$50.00", pull: 124 },
-  ],
-  right: [
-    { name: "espersso", price: "$30.00", pull: 62 },
-    { name: "cappuccino", price: "$30.00", pull: 0 },
-    { name: "mocha", price: "$25.00", pull: 42 },
-    { name: "latte", price: "$25.00", pull: 124 },
-  ],
 };
 
 // ---------- Blog ----------
@@ -181,19 +153,6 @@ export const reviews = {
     img("star-2.svg"),
     img("star-3.svg"),
     img("star-4.svg"),
-  ],
-  items: [
-    { id: 1, avatar: img("review-1.png") },
-    { id: 2, avatar: img("review-2.png") },
-    {
-      id: 3,
-      avatar: img("review-3.png"),
-      name: "Tyler",
-      role: "Student",
-      text: "I love spending my downtime in a cozy coffee shop, surrounded by the sweet aroma of freshly brewed drinks and pastries.",
-    },
-    { id: 4, avatar: img("review-4.png") },
-    { id: 5, avatar: img("review-5.png") },
   ],
 };
 

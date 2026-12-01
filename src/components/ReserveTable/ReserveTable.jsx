@@ -1,9 +1,17 @@
 import { useState } from "react";
 import { glows, reserve } from "../../assets";
 import SectionTitle from "../SectionTitle/SectionTitle";
+import { useDatas } from "../../hooks/useDatas";
 import "./ReserveTable.scss";
 
-const initialForm = { date: "", time: "", guest: "", name: "", phone: "", email: "" };
+const initialForm = {
+  date: "",
+  time: "",
+  guest: "",
+  name: "",
+  phone: "",
+  email: "",
+};
 
 // text inputs that turn into native pickers when focused (keeps the placeholder look)
 const pickerProps = (type) => ({
@@ -15,6 +23,8 @@ const pickerProps = (type) => ({
 });
 
 export default function ReserveTable() {
+  const { items } = useDatas("reserve");
+  const reserveItem = items[0];
   const [form, setForm] = useState(initialForm);
   const [sent, setSent] = useState(false);
 
@@ -38,12 +48,23 @@ export default function ReserveTable() {
       <SectionTitle className="reserve__title">{reserve.title}</SectionTitle>
 
       <div className="reserve__band">
-        <img className="glow reserve__glow reserve__glow--1" src={glows.a} alt="" aria-hidden="true" />
-        <img className="glow reserve__glow reserve__glow--2" src={glows.b} alt="" aria-hidden="true" />
+        <img
+          className="glow reserve__glow reserve__glow--1"
+          src={glows.a}
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          className="glow reserve__glow reserve__glow--2"
+          src={glows.b}
+          alt=""
+          aria-hidden="true"
+        />
 
         <div className="reserve__inner">
-          <img className="reserve__img" src={reserve.image} alt="" />
-
+          {reserveItem && (
+            <img className="reserve__img" src={reserveItem.image_url} alt="" />
+          )}
           <form className="reserve__form" onSubmit={submit}>
             <label className="field">
               <img src={icons.date} alt="" />
@@ -74,7 +95,13 @@ export default function ReserveTable() {
 
               <label className="field field--select">
                 <img src={icons.guest} alt="" />
-                <select name="guest" value={form.guest} onChange={update} aria-label="Guests" required>
+                <select
+                  name="guest"
+                  value={form.guest}
+                  onChange={update}
+                  aria-label="Guests"
+                  required
+                >
                   <option value="" disabled>
                     {placeholders.guest}
                   </option>

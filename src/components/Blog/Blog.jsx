@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { blog } from "../../assets";
+import { useDatas } from "../../hooks/useDatas";
 import SectionTitle from "../SectionTitle/SectionTitle";
 import "./Blog.scss";
 
@@ -46,6 +47,21 @@ function PostExtra({ post }) {
 
 export default function Blog() {
   const trackRef = useRef(null);
+  const { items: rows } = useDatas("blog_post");
+
+  // الديكور (diagram, legend, cups) بيفضل في assets.js، ومتربط بالـ slug
+  const posts = rows.map((row) => {
+    const visual = blog.posts.find((p) => p.id === row.extra?.slug) ?? {};
+    return {
+      id: row.id,
+      title: row.name,
+      text: row.text,
+      diagram: visual.diagram,
+      legend: visual.legend,
+      cups: visual.cups,
+      banner: row.image_url || undefined,
+    };
+  });
 
   const scrollNext = () => {
     const el = trackRef.current;
@@ -60,7 +76,7 @@ export default function Blog() {
 
       <div className="blog__carousel">
         <div className="blog__track" ref={trackRef}>
-          {blog.posts.map((post) => (
+          {posts.map((post) => (
             <article key={post.id} className="post">
               <h3 className="post__title">{post.title}</h3>
               <p className="post__text">{post.text}</p>
@@ -72,7 +88,11 @@ export default function Blog() {
           ))}
         </div>
 
-        <button className="blog__next" onClick={scrollNext} aria-label="Next posts">
+        <button
+          className="blog__next"
+          onClick={scrollNext}
+          aria-label="Next posts"
+        >
           <span />
         </button>
       </div>
